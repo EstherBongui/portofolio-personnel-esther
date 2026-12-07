@@ -1,6 +1,20 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const EXPERIENCES = [
+  {
+    id: 5,
+    title: 'Conseillère aux ventes',
+    company: 'CAA-Québec · Centre de voyages',
+    location: 'Brossard, QC',
+    period: 'Novembre 2026 – Présent',
+    points: [
+      "Accueillir et conseiller la clientèle du centre de voyages de façon chaleureuse et personnalisée",
+      "Conseiller les clients sur les produits, promotions et projets de voyage selon leurs besoins",
+      "Présenter les avantages de la carte de membre CAA-Québec et contribuer aux objectifs de vente",
+      "Réaliser la prise de photos passeport et préparer les permis de conduire internationaux",
+      "Collaborer avec l'équipe pour atteindre et dépasser les objectifs fixés",
+    ],
+  },
   {
     id: 1,
     title: 'Conseillère / Caissière',
@@ -56,11 +70,11 @@ const EXPERIENCES = [
 const FORMATIONS = [
   {
     id: 1,
-    title: "Baccalauréat en informatique",
+    title: 'Baccalauréat en informatique — Diplômée',
     school: "Université du Québec à Rimouski (UQAR)",
     location: 'Lévis, QC',
-    period: '2023 – Présent',
-    description: 'Formation complète en développement logiciel, bases de données, réseaux et architectures informatiques.',
+    period: '2023 – 2026',
+    description: 'Diplôme obtenu. Formation complète en développement logiciel, bases de données, réseaux et architectures informatiques.',
   },
   {
     id: 2,
@@ -72,7 +86,50 @@ const FORMATIONS = [
   },
 ];
 
+const CERTIFICATIONS = [
+  {
+    id: 1,
+    title: 'Introduction to Back-End Development',
+    issuer: 'Meta · Coursera',
+    period: 'Juillet 2026',
+    file: 'certifications/Certificat_BackEndDevelopment.pdf',
+    verify: 'https://www.coursera.org/account/accomplishments/verify/T6600R2WGSJX',
+  },
+  {
+    id: 2,
+    title: 'Programming in Python',
+    issuer: 'Meta · Coursera',
+    period: 'Août 2026',
+    file: 'certifications/Coursera_SAABTOTSON8G.pdf',
+    verify: 'https://www.coursera.org/account/accomplishments/verify/SAABTOTSON8G',
+  },
+  {
+    id: 3,
+    title: 'Version Control',
+    issuer: 'Meta · Coursera',
+    period: 'Août 2026',
+    file: 'certifications/Coursera_WYSQ66C2SCD3.pdf',
+    verify: 'https://www.coursera.org/account/accomplishments/verify/WYSQ66C2SCD3',
+  },
+  {
+    id: 4,
+    title: 'Technical Support Fundamentals',
+    issuer: 'Google · Coursera',
+    period: 'Septembre 2026',
+    file: 'certifications/Coursera_2LHYYAB5PFCP.pdf',
+    verify: 'https://www.coursera.org/account/accomplishments/verify/2LHYYAB5PFCP',
+  },
+];
+
+const resolveAsset = (path) => {
+  if (/^https?:\/\//i.test(path)) return path;
+  const base = import.meta.env.BASE_URL;
+  return `${base}${path.replace(/^\//, '')}`;
+};
+
 const Experience = () => {
+  const [showAllExp, setShowAllExp] = useState(false);
+
   useEffect(() => {
     const els = document.querySelectorAll('#experience .reveal, #experience .reveal-left, #experience .reveal-right, #experience .reveal-scale');
     const obs = new IntersectionObserver(
@@ -91,7 +148,7 @@ const Experience = () => {
         <div className="text-center mb-16 reveal">
 <h2 className="section-title">Expérience &amp; Formation</h2>
           <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            Un parcours qui combine formation académique en informatique et expérience professionnelle dans le service client.
+            Diplômée en informatique (UQAR), avec une expérience professionnelle et des certifications en développement et outils logiciels.
           </p>
         </div>
 
@@ -112,7 +169,7 @@ const Experience = () => {
               style={{ background: 'linear-gradient(to bottom, transparent, rgba(93,13,24,0.2), rgba(159,178,172,0.3), rgba(93,13,24,0.2), transparent)' }} />
 
             <div className="space-y-6">
-              {EXPERIENCES.map((exp, idx) => (
+              {(showAllExp ? EXPERIENCES : EXPERIENCES.slice(0, 2)).map((exp, idx) => (
                 <div key={exp.id} className="reveal-scale flex gap-6" style={{ transitionDelay: `${idx * 0.1}s` }}>
                   {/* Timeline dot */}
                   <div className="hidden md:flex flex-col items-center flex-shrink-0">
@@ -160,6 +217,21 @@ const Experience = () => {
               ))}
             </div>
           </div>
+          {EXPERIENCES.length > 2 && (
+            <div className="text-center mt-6 reveal">
+              <button
+                onClick={() => setShowAllExp(prev => !prev)}
+                className="font-mono text-sm transition-all duration-300"
+                style={{
+                  padding: '8px 24px', borderRadius: '8px', cursor: 'pointer',
+                  border: '1px solid rgba(93,13,24,0.35)',
+                  background: showAllExp ? 'rgba(93,13,24,0.08)' : 'rgba(93,13,24,0.04)',
+                  color: '#5D0D18',
+                }}>
+                {showAllExp ? '— Voir moins' : `+ Voir toutes les expériences (${EXPERIENCES.length - 2} de plus)`}
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="section-divider mb-16" />
@@ -186,6 +258,79 @@ const Experience = () => {
                 <p className="font-mono text-xs text-center mb-4 px-3 py-1 rounded inline-block w-full"
                   style={{ background: 'rgba(93,13,24,0.05)', color: 'rgba(93,13,24,0.6)' }}>{f.period}</p>
                 <p className="text-sm text-center" style={{ color: '#6B7280' }}>{f.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="section-divider mb-16" />
+
+        {/* ---- Certifications ---- */}
+        <div id="certifications" className="mb-16">
+          <div className="flex items-center gap-4 mb-10 reveal">
+            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
+            <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
+              Certifications
+            </h3>
+            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
+          </div>
+          <p className="text-center text-sm mb-8 reveal max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
+            Certifications Coursera obtenues auprès de Meta et Google pour approfondir le back-end, Python, Git et le support technique.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {CERTIFICATIONS.map((c, idx) => (
+              <div
+                key={c.id}
+                className="reveal-scale corner-bracket rounded-xl p-6 flex flex-col transition-all duration-300"
+                style={{
+                  background: 'rgba(255,255,255,0.8)',
+                  border: '1px solid rgba(159,178,172,0.3)',
+                  backdropFilter: 'blur(10px)',
+                  transitionDelay: `${idx * 0.1}s`,
+                }}
+                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 12px 32px rgba(93,13,24,0.1)'; e.currentTarget.style.borderColor = 'rgba(93,13,24,0.2)'; }}
+                onMouseLeave={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = 'rgba(159,178,172,0.3)'; }}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: 'rgba(93,13,24,0.08)', border: '1px solid rgba(93,13,24,0.18)', color: '#5D0D18' }}
+                    aria-hidden="true"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </span>
+                  <span className="font-mono text-xs px-2 py-1 rounded"
+                    style={{ background: 'rgba(93,13,24,0.05)', color: 'rgba(93,13,24,0.65)' }}>
+                    {c.period}
+                  </span>
+                </div>
+                <h4 className="font-heading font-bold text-base mb-1" style={{ color: '#5D0D18' }}>{c.title}</h4>
+                <p className="text-sm mb-5" style={{ color: '#9FB2AC' }}>{c.issuer}</p>
+                <div className="mt-auto flex flex-wrap gap-2">
+                  <a
+                    href={resolveAsset(c.file)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs px-3 py-1.5 rounded transition-all hover:scale-105"
+                    style={{ border: '1px solid rgba(93,13,24,0.3)', background: 'rgba(93,13,24,0.06)', color: '#5D0D18', textDecoration: 'none' }}
+                  >
+                    Voir le PDF
+                  </a>
+                  {c.verify && (
+                    <a
+                      href={c.verify}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs px-3 py-1.5 rounded transition-all hover:scale-105"
+                      style={{ border: '1px solid rgba(159,178,172,0.5)', color: '#5a7a74', textDecoration: 'none' }}
+                    >
+                      Vérifier
+                    </a>
+                  )}
+                </div>
               </div>
             ))}
           </div>

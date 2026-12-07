@@ -10,6 +10,7 @@ const Footer = () => {
     { name: 'Projets',      href: '#projects'   },
     { name: 'Prix',         href: '#awards'     },
     { name: 'Experience',   href: '#experience' },
+    { name: 'Certifications', href: '#certifications' },
     { name: 'Contact',      href: '#contact'    },
   ];
 
@@ -56,7 +57,7 @@ const Footer = () => {
               <h3 className="font-heading text-2xl font-bold text-white">Esther Bongui</h3>
             </div>
             <p className="text-sm mb-4 leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
-              Développeuse en formation à l&apos;UQAR, passionnée par C#, React et les architectures microservices.
+              Développeuse full-stack diplômée de l&apos;UQAR, passionnée par C#, React et les architectures microservices.
             </p>
             <div className="flex gap-3">
               {socials.map(({ label, href, icon }) => (
@@ -105,7 +106,7 @@ const Footer = () => {
               {[
                 { icon: '📧', value: 'estherbongui@gmail.com' },
                 { icon: '📍', value: 'Lévis, Québec, Canada'  },
-                { icon: '🎓', value: 'UQAR — Bac en Informatique' },
+                { icon: '🎓', value: 'UQAR — Baccalauréat en informatique (diplômée)' },
               ].map(({ icon, value }) => (
                 <li key={value} className="flex items-center gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
                   <span>{icon}</span>

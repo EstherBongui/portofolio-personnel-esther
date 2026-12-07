@@ -121,7 +121,7 @@ const About = () => {
             </ul>
             <div className="grid grid-cols-2 gap-6 pt-4">
               {[
-                { value: '2023', label: 'Debut du baccalaureat' },
+                { value: '2026', label: 'Diplômée en informatique' },
                 { value: '10+',  label: 'Projets informatiques' },
               ].map(({ value, label }) => (
                 <div key={label}

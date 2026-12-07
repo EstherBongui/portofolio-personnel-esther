@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 
 const ROLES = [
-  'Développeuse Full Stack',
-  'Passionnée de C# & React',
-  'Architecte Microservices',
-  'Étudiante UQAR',
+  'Développeuse Front End',
+  'Analyste en informatique',
+  'Passionnée de React & UI',
+  'Diplômée UQAR',
 ];
 
 const PARTICLES = [
@@ -47,8 +47,10 @@ const TERMINAL_LINES = [
   { delay: 2600, text: '> Microservices connectés          ✓', color: '#28C840' },
   { delay: 3400, text: '> 10 projets indexés               ✓', color: '#28C840' },
   { delay: 4200, text: '> 2 prix chargés                   ✓', color: '#28C840' },
-  { delay: 5000, text: '> Portfolio déployé                ✓', color: '#9FB2AC' },
-  { delay: 5700, text: '$ _', color: 'rgba(93,13,24,0.5)' },
+  { delay: 4900, text: '> 4 certifications indexées        ✓', color: '#28C840' },
+  { delay: 5600, text: '> Diplôme UQAR                     ✓', color: '#28C840' },
+  { delay: 6300, text: '> Portfolio déployé                ✓', color: '#9FB2AC' },
+  { delay: 7000, text: '$ _', color: 'rgba(93,13,24,0.5)' },
 ];
 
 const TerminalBlock = () => {
@@ -101,7 +103,7 @@ const TerminalBlock = () => {
           style={{ borderTop: '1px solid rgba(93,13,24,0.08)', background: 'rgba(93,13,24,0.03)', color: 'rgba(93,13,24,0.45)' }}>
           <span style={{ color: '#28C840' }}>● online</span>
           <span>UQAR · Lévis, QC</span>
-          <span>2023–présent</span>
+          <span>Diplômée 2026</span>
         </div>
       </div>
     </div>

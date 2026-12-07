@@ -41,7 +41,6 @@ const CONTEXT_META = {
   },
 };
 
-const CONTEXT_ORDER = ['personnel', 'academique'];
 
 const TrophyIcon = ({ size = 16 }) => (
   <svg width={size} height={size} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -367,7 +366,9 @@ const Projects = () => {
   const [detailProject, setDetailProject] = useState(null);
   const [titleVisible, setTitleVisible]   = useState(false);
   const [lightboxImage, setLightboxImage]   = useState(null);
+  const [showAll, setShowAll]               = useState(false);
 
+  const handleFilter = (cat) => { setFilter(cat); setShowAll(false); };
   const openDemo    = (url, e) => { e.stopPropagation(); setDemoModal(url); };
   const closeDemo   = ()       => setDemoModal(null);
   const openDetail  = (proj)   => setDetailProject(proj);
@@ -398,9 +399,11 @@ const Projects = () => {
     return () => obs.disconnect();
   }, []);
 
+  const PRIORITY = [5, 2, 4, 1, 3, 6, 8, 7, 11, 9, 10];
   const categories = ['Tous', 'Web App', 'Backend', 'Desktop', 'Jeu', 'Mobile App'];
-  const filtered   = filter === 'Tous' ? projects : projects.filter(p => p.category === filter);
-  const showGrouped = filter === 'Tous';
+  const filtered = filter === 'Tous'
+    ? [...projects].sort((a, b) => PRIORITY.indexOf(a.id) - PRIORITY.indexOf(b.id))
+    : projects.filter(p => p.category === filter);
 
   const renderProjectCard = (project, idx) => {
     const catStyle = CATEGORY_COLORS[project.category] || CATEGORY_COLORS['Web App'];
@@ -413,7 +416,6 @@ const Projects = () => {
       >
         <div className="px-5 pt-5 pb-4" style={{ borderBottom: '1px solid rgba(159,178,172,0.2)' }}>
           <div className="flex items-center justify-between mb-3 gap-2">
-            <ContextBadge context={project.context} compact />
             <span className="font-mono text-xs px-2 py-1 rounded shrink-0"
               style={{ background: catStyle.bg, border: `1px solid ${catStyle.border}`, color: catStyle.text }}>
               {project.category.toLowerCase().replace(' ', '-')}
@@ -462,7 +464,7 @@ const Projects = () => {
             Mes Projets
           </h2>
           <p className="mt-6 text-base max-w-2xl mx-auto reveal" style={{ color: '#6B7280' }}>
-            Projets personnels et realisations universitaires — du back-end a l&apos;interface utilisateur.
+            Mes réalisations — du développement front end à l&apos;analyse et conception logicielle.
           </p>
         </div>
 
@@ -470,7 +472,7 @@ const Projects = () => {
           {categories.map((cat) => {
             const active = filter === cat;
             return (
-              <button key={cat} onClick={() => setFilter(cat)}
+              <button key={cat} onClick={() => handleFilter(cat)}
                 className="font-mono text-sm transition-all duration-300"
                 style={{
                   padding: '6px 18px', borderRadius: '6px', cursor: 'pointer',
@@ -491,27 +493,27 @@ const Projects = () => {
           <p className="text-center font-mono text-sm reveal" style={{ color: '#9FB2AC' }}>
             Aucun projet ne correspond a ce filtre.
           </p>
-        ) : showGrouped ? (
-          <div className="space-y-14">
-            {CONTEXT_ORDER.map((ctx) => {
-              const group = filtered.filter((p) => p.context === ctx);
-              if (!group.length) return null;
-              return (
-                <div key={ctx}>
-                  <h3 className="font-heading font-bold text-xl mb-6 reveal" style={{ color: '#5D0D18' }}>
-                    {CONTEXT_META[ctx].sectionTitle}
-                  </h3>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {group.map((project, idx) => renderProjectCard(project, idx))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((project, idx) => renderProjectCard(project, idx))}
-          </div>
+          <>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {(showAll ? filtered : filtered.slice(0, 3)).map((project, idx) => renderProjectCard(project, idx))}
+            </div>
+            {filtered.length > 3 && (
+              <div className="text-center mt-8 reveal">
+                <button
+                  onClick={() => setShowAll(prev => !prev)}
+                  className="font-mono text-sm transition-all duration-300"
+                  style={{
+                    padding: '10px 28px', borderRadius: '8px', cursor: 'pointer',
+                    border: '1px solid rgba(93,13,24,0.4)',
+                    background: showAll ? 'rgba(93,13,24,0.1)' : 'rgba(93,13,24,0.06)',
+                    color: '#5D0D18',
+                  }}>
+                  {showAll ? '— Voir moins' : `+ Voir tous les projets (${filtered.length - 3} de plus)`}
+                </button>
+              </div>
+            )}
+          </>
         )}
 
         <div className="text-center mt-16 reveal">
