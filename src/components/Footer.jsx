@@ -1,18 +1,9 @@
 import React from 'react';
+import { useLang } from '../i18n/LanguageContext';
 
 const Footer = () => {
   const year = new Date().getFullYear();
-
-  const navLinks = [
-    { name: 'Accueil',      href: '#home'       },
-    { name: 'A propos',     href: '#about'      },
-    { name: 'Competences',  href: '#skills'     },
-    { name: 'Projets',      href: '#projects'   },
-    { name: 'Prix',         href: '#awards'     },
-    { name: 'Experience',   href: '#experience' },
-    { name: 'Certifications', href: '#certifications' },
-    { name: 'Contact',      href: '#contact'    },
-  ];
+  const { t } = useLang();
 
   const socials = [
     {
@@ -45,19 +36,19 @@ const Footer = () => {
   ];
 
   return (
-    <footer style={{ background: 'linear-gradient(180deg, #5D0D18 0%, #6B1A25 50%, #5D0D18 100%)', borderTop: '1px solid rgba(159,178,172,0.2)' }}>
+    <footer style={{ background: '#1F3D2B', borderTop: '2px solid #2D5A3D' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-        <div className="grid md:grid-cols-3 gap-10 mb-10">
+        <div className="grid md:grid-cols-2 gap-10 mb-10">
 
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="font-mono text-xs" style={{ color: 'rgba(159,178,172,0.6)' }}>{'>'}_</span>
-              <h3 className="font-heading text-2xl font-bold text-white">Esther Bongui</h3>
+              <h3 className="font-heading text-2xl font-bold text-white">Esther Rolina Bongui</h3>
             </div>
             <p className="text-sm mb-4 leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
-              Développeuse full-stack diplômée de l&apos;UQAR, passionnée par C#, React et les architectures microservices.
+              {t("Développeuse front end, applications mobiles et analyste, diplômée de l'UQAR.", 'Front end developer, mobile app developer and analyst, UQAR graduate.')}
             </p>
             <div className="flex gap-3">
               {socials.map(({ label, href, icon }) => (
@@ -75,28 +66,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Nav links */}
-          <div>
-            <p className="font-mono text-xs tracking-widest uppercase mb-4" style={{ color: 'rgba(159,178,172,0.7)' }}>
-              Navigation
-            </p>
-            <ul className="space-y-2">
-              {navLinks.map((l) => (
-                <li key={l.name}>
-                  <a href={l.href}
-                    className="text-sm transition-all duration-200 flex items-center gap-2 group no-underline"
-                    style={{ color: 'rgba(255,255,255,0.6)' }}
-                    onMouseEnter={e => { e.currentTarget.style.color = 'white'; e.currentTarget.style.paddingLeft = '8px'; }}
-                    onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.6)'; e.currentTarget.style.paddingLeft = '0'; }}
-                  >
-                    <span style={{ color: 'rgba(159,178,172,0.5)', fontFamily: 'monospace', fontSize: '0.65rem' }}>{'>'}</span>
-                    {l.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Contact info */}
           <div>
             <p className="font-mono text-xs tracking-widest uppercase mb-4" style={{ color: 'rgba(159,178,172,0.7)' }}>
@@ -104,9 +73,9 @@ const Footer = () => {
             </p>
             <ul className="space-y-3">
               {[
-                { icon: '📧', value: 'estherbongui@gmail.com' },
-                { icon: '📍', value: 'Lévis, Québec, Canada'  },
-                { icon: '🎓', value: 'UQAR — Baccalauréat en informatique (diplômée)' },
+                { icon: '>', value: 'estherbongui@gmail.com' },
+                { icon: '>', value: 'Lévis, Québec, Canada'  },
+                { icon: '>', value: t('UQAR — Baccalauréat en informatique (diplômée)', 'UQAR — Bachelor in Computer Science (graduate)') },
               ].map(({ icon, value }) => (
                 <li key={value} className="flex items-center gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
                   <span>{icon}</span>
@@ -123,7 +92,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-mono text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>
-            © {year} Esther Bongui — Tous droits réservés
+            © {year} Esther Rolina Bongui — {t('Tous droits réservés', 'All rights reserved')}
           </p>
           <p className="font-mono text-xs" style={{ color: 'rgba(159,178,172,0.5)' }}>
             Built with React + Vite + Tailwind
@@ -131,7 +100,7 @@ const Footer = () => {
           <a href="#home"
             className="w-9 h-9 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110"
             style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.7)' }}
-            aria-label="Retour en haut"
+            aria-label={t('Retour en haut', 'Back to top')}
             onMouseEnter={e => { e.currentTarget.style.background = 'rgba(159,178,172,0.25)'; e.currentTarget.style.color = 'white'; }}
             onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.1)'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}
           >

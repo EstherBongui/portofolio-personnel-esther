@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLang } from '../i18n/LanguageContext';
 
 const EXPERIENCES = [
   {
@@ -51,18 +52,6 @@ const EXPERIENCES = [
       "Encourager les enfants à s'intégrer et participer aux activités",
       'Communiquer avec les parents via des bilans quotidiens',
       "Proposer des activités éducatives et gérer les comportements avec discipline positive",
-    ],
-  },
-  {
-    id: 4,
-    title: 'Associée aux ventes',
-    company: 'Dynamite',
-    location: 'Lévis, QC',
-    period: 'Juin 2024',
-    points: [
-      'Offrir un excellent service client : accueil, conseils mode et tendances',
-      'Maintenir le magasin : organisation, réapprovisionnement et présentation attrayante',
-      "Collaborer avec l'équipe pour une expérience client optimale",
     ],
   },
 ];
@@ -153,17 +142,90 @@ const CERTIFICATIONS = [
   },
 ];
 
+const CERT_CATEGORIES = [
+  { fr: 'Back-end & bases de données', en: 'Back-end & databases', ids: [1, 5, 8] },
+  { fr: 'Cloud & DevOps',              en: 'Cloud & DevOps',       ids: [7, 6] },
+  { fr: 'Python & contrôle de version', en: 'Python & version control', ids: [2, 3] },
+  { fr: 'Support technique',           en: 'Technical support',    ids: [4] },
+];
+
 const resolveAsset = (path) => {
   if (/^https?:\/\//i.test(path)) return path;
   const base = import.meta.env.BASE_URL;
   return `${base}${path.replace(/^\//, '')}`;
 };
 
+const EXPERIENCES_EN = {
+  5: {
+    title: 'Sales Advisor',
+    company: 'CAA-Québec · Travel Centre',
+    period: 'November 2026 – Present',
+    points: [
+      'Welcome and advise travel centre customers in a warm and personalized way',
+      'Advise customers on products, promotions and travel plans based on their needs',
+      'Present the benefits of the CAA-Québec membership and contribute to sales targets',
+      'Take passport photos and prepare international driving permits',
+      'Work with the team to reach and exceed set objectives',
+    ],
+  },
+  1: {
+    title: 'Sales Advisor / Cashier',
+    period: 'August 2025 – Present',
+    points: [
+      'Welcome and advise customers for a personalized shopping experience',
+      'Operate the cash register: payments, exchanges, refunds and loyalty',
+      'Keep the department clean and organized',
+      'Handle stocking, labeling and product availability',
+    ],
+  },
+  2: {
+    title: 'Team Member',
+    period: 'June – August 2025',
+    points: [
+      'Provide fast, courteous and professional service to customers',
+      'Handle orders and payments accurately at the register',
+      'Prepare drinks and food products according to quality standards',
+      'Work effectively with the team to keep service running smoothly',
+    ],
+  },
+  3: {
+    title: 'Day Camp Counselor',
+    company: 'City of Lévis',
+    period: 'July – August 2024',
+    points: [
+      'Encourage children to join in and take part in activities',
+      'Communicate with parents through daily reports',
+      'Offer educational activities and manage behavior with positive discipline',
+    ],
+  },
+};
+
+const FORMATIONS_EN = {
+  1: {
+    title: 'Bachelor in Computer Science — Graduate',
+    school: 'Université du Québec à Rimouski (UQAR)',
+    description: 'Degree completed. Comprehensive training in software development, databases, networks and computer architectures.',
+  },
+  2: {
+    title: 'Scientific Baccalaureate — High School Diploma',
+    school: 'École privée Louis Gregory',
+    location: 'Congo',
+    description: 'General baccalaureate, mathematics and physical sciences.',
+  },
+};
+
+const CERT_PERIOD_EN = {
+  'Juillet 2026': 'July 2026', 'Août 2026': 'August 2026', 'Septembre 2026': 'September 2026',
+  'Octobre 2026': 'October 2026', 'Novembre 2026': 'November 2026',
+};
+
 const Experience = () => {
+  const { t, lang } = useLang();
+  const L = (item, map) => (lang === 'en' ? { ...item, ...(map[item.id] || {}) } : item);
   const [showAllExp, setShowAllExp] = useState(false);
 
   useEffect(() => {
-    const els = document.querySelectorAll('#experience .reveal, #experience .reveal-left, #experience .reveal-right, #experience .reveal-scale');
+    const els = document.querySelectorAll('#experience .reveal, #experience .reveal-left, #experience .reveal-right, #experience .reveal-scale, #certifications .reveal, #certifications .reveal-scale');
     const obs = new IntersectionObserver(
       (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
       { threshold: 0.08 }
@@ -173,14 +235,15 @@ const Experience = () => {
   }, [showAllExp]);
 
   return (
+    <>
     <section id="experience" style={{ background: '#FFF9EB' }}>
       <div className="section-container">
 
         {/* Title */}
         <div className="text-center mb-16 reveal">
-<h2 className="section-title">Expérience &amp; Formation</h2>
+<h2 className="section-title">{t('Expérience professionnelle', 'Professional Experience')}</h2>
           <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            Diplômée en informatique (UQAR), avec une expérience professionnelle et des certifications en développement et outils logiciels.
+            {t('Mon parcours professionnel, au service de la clientèle et du travail en équipe.', 'My professional background in customer service and teamwork.')}
           </p>
         </div>
 
@@ -189,7 +252,7 @@ const Experience = () => {
           <div className="flex items-center gap-4 mb-10 reveal">
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
             <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              Expériences Professionnelles
+              {t('Expériences Professionnelles', 'Professional Experience')}
             </h3>
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
           </div>
@@ -201,7 +264,9 @@ const Experience = () => {
               style={{ background: 'linear-gradient(to bottom, transparent, rgba(93,13,24,0.2), rgba(159,178,172,0.3), rgba(93,13,24,0.2), transparent)' }} />
 
             <div className="space-y-6">
-              {(showAllExp ? EXPERIENCES : EXPERIENCES.slice(0, 2)).map((exp, idx) => (
+              {(showAllExp ? EXPERIENCES : EXPERIENCES.slice(0, 2)).map((baseExp, idx) => {
+                const exp = L(baseExp, EXPERIENCES_EN);
+                return (
                 <div key={exp.id} className="reveal-scale flex gap-6" style={{ transitionDelay: `${idx * 0.1}s` }}>
                   {/* Timeline dot */}
                   <div className="hidden md:flex flex-col items-center flex-shrink-0">
@@ -246,7 +311,8 @@ const Experience = () => {
                     </ul>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
           {EXPERIENCES.length > 2 && (
@@ -260,137 +326,64 @@ const Experience = () => {
                   background: showAllExp ? 'rgba(93,13,24,0.08)' : 'rgba(93,13,24,0.04)',
                   color: '#5D0D18',
                 }}>
-                {showAllExp ? '— Voir moins' : `+ Voir toutes les expériences (${EXPERIENCES.length - 2} de plus)`}
+                {showAllExp ? t('— Voir moins', '— Show less') : t(`+ Voir toutes les expériences (${EXPERIENCES.length - 2} de plus)`, `+ View all experiences (${EXPERIENCES.length - 2} more)`)}
               </button>
             </div>
           )}
         </div>
 
-        <div className="section-divider mb-16" />
+      </div>
+    </section>
 
-        {/* ---- Formation ---- */}
-        <div className="mb-16">
-          <div className="flex items-center gap-4 mb-10 reveal">
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
-            <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              Formations
-            </h3>
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {FORMATIONS.map((f, idx) => (
-              <div key={f.id} className="reveal-scale corner-bracket rounded-xl p-6 transition-all duration-300"
-                style={{ background: 'rgba(255,255,255,0.8)', border: '1px solid rgba(159,178,172,0.3)', backdropFilter: 'blur(10px)', transitionDelay: `${idx * 0.15}s` }}
-                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 12px 32px rgba(93,13,24,0.1)'; e.currentTarget.style.borderColor = 'rgba(93,13,24,0.2)'; }}
-                onMouseLeave={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = 'rgba(159,178,172,0.3)'; }}
-              >
-                <h4 className="font-heading font-bold text-base text-center mb-2" style={{ color: '#5D0D18' }}>{f.title}</h4>
-                <p className="font-semibold text-sm text-center mb-1" style={{ color: '#9FB2AC' }}>{f.school}</p>
-                <p className="text-xs text-center mb-1" style={{ color: '#9B9B9B' }}>{f.location}</p>
-                <p className="font-mono text-xs text-center mb-4 px-3 py-1 rounded inline-block w-full"
-                  style={{ background: 'rgba(93,13,24,0.05)', color: 'rgba(93,13,24,0.6)' }}>{f.period}</p>
-                <p className="text-sm text-center" style={{ color: '#6B7280' }}>{f.description}</p>
-              </div>
-            ))}
-          </div>
+    <section id="certifications" style={{ background: '#FFF9EB' }}>
+      <div className="section-container">
+        <div className="text-center mb-16 reveal">
+          <h2 className="section-title">{t('Certifications', 'Certifications')}</h2>
+          <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
+            {t('Certifications Coursera obtenues auprès de Meta, Google et IBM.', 'Coursera certifications from Meta, Google and IBM.')}
+          </p>
         </div>
 
-        <div className="section-divider mb-16" />
-
-        {/* ---- Certifications ---- */}
-        <div id="certifications" className="mb-16">
-          <div className="flex items-center gap-4 mb-10 reveal">
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
-            <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              Certifications
-            </h3>
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
-          </div>
-          <p className="text-center text-sm mb-8 reveal max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            Certifications Coursera obtenues auprès de Meta et Google pour approfondir le back-end, Python, Git et le support technique.
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CERTIFICATIONS.map((c, idx) => (
+        <div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {CERT_CATEGORIES.map((cat, idx) => (
               <div
-                key={c.id}
-                className="reveal-scale corner-bracket rounded-xl p-6 flex flex-col transition-all duration-300"
+                key={cat.fr}
+                className="reveal-scale corner-bracket p-5"
                 style={{
                   background: 'rgba(255,255,255,0.8)',
                   border: '1px solid rgba(159,178,172,0.3)',
-                  backdropFilter: 'blur(10px)',
-                  transitionDelay: `${idx * 0.1}s`,
+                  transitionDelay: `${idx * 0.08}s`,
                 }}
-                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 12px 32px rgba(93,13,24,0.1)'; e.currentTarget.style.borderColor = 'rgba(93,13,24,0.2)'; }}
-                onMouseLeave={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = 'rgba(159,178,172,0.3)'; }}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ background: 'rgba(93,13,24,0.08)', border: '1px solid rgba(93,13,24,0.18)', color: '#5D0D18' }}
-                    aria-hidden="true"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"
-                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  </span>
-                  <span className="font-mono text-xs px-2 py-1 rounded"
-                    style={{ background: 'rgba(93,13,24,0.05)', color: 'rgba(93,13,24,0.65)' }}>
-                    {c.period}
-                  </span>
-                </div>
-                <h4 className="font-heading font-bold text-base mb-1" style={{ color: '#5D0D18' }}>{c.title}</h4>
-                <p className="text-sm mb-5" style={{ color: '#9FB2AC' }}>{c.issuer}</p>
-                <div className="mt-auto flex flex-wrap gap-2">
-                  <a
-                    href={resolveAsset(c.file)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-xs px-3 py-1.5 rounded transition-all hover:scale-105"
-                    style={{ border: '1px solid rgba(93,13,24,0.3)', background: 'rgba(93,13,24,0.06)', color: '#5D0D18', textDecoration: 'none' }}
-                  >
-                    Voir le PDF
-                  </a>
-                  {c.verify && (
-                    <a
-                      href={c.verify}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-xs px-3 py-1.5 rounded transition-all hover:scale-105"
-                      style={{ border: '1px solid rgba(159,178,172,0.5)', color: '#5a7a74', textDecoration: 'none' }}
-                    >
-                      Vérifier
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ---- Languages ---- */}
-        <div className="reveal">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
-            <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>Langues</h3>
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
-          </div>
-          <div className="flex flex-wrap justify-center gap-4">
-            {[
-              { lang: 'Français', level: 'Langue maternelle', flag: '🇫🇷' },
-              { lang: 'Anglais',  level: 'Intermédiaire',     flag: '🇺🇸' },
-              { lang: 'Italien',  level: 'Débutant',          flag: '🇮🇹' },
-            ].map((l) => (
-              <div key={l.lang} className="px-6 py-3 rounded-xl flex items-center gap-3 transition-all duration-300"
-                style={{ background: 'rgba(255,255,255,0.8)', border: '1px solid rgba(159,178,172,0.3)' }}
-                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 6px 20px rgba(93,13,24,0.1)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                onMouseLeave={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translateY(0)'; }}
-              >
-                <span className="text-2xl">{l.flag}</span>
-                <div>
-                  <div className="font-semibold text-sm" style={{ color: '#5D0D18' }}>{l.lang}</div>
-                  <div className="text-xs" style={{ color: '#9B9B9B' }}>{l.level}</div>
-                </div>
+                <h4 className="font-heading font-bold text-base mb-3 pb-2"
+                  style={{ color: '#5D0D18', borderBottom: '1px solid rgba(45,90,61,0.35)' }}>
+                  {t(cat.fr, cat.en)}
+                </h4>
+                <ul className="space-y-3">
+                  {cat.ids.map((id) => {
+                    const cert = CERTIFICATIONS.find((x) => x.id === id);
+                    if (!cert) return null;
+                    return (
+                      <li key={id} className="flex items-start justify-between gap-3">
+                        <div>
+                          <div className="text-sm font-semibold" style={{ color: '#1a1a1a' }}>{cert.title}</div>
+                          <div className="text-xs" style={{ color: '#6B7280' }}>
+                            {cert.issuer} · {lang === 'en' ? (CERT_PERIOD_EN[cert.period] || cert.period) : cert.period}
+                          </div>
+                        </div>
+                        <div className="flex gap-2 shrink-0 text-xs">
+                          <a href={resolveAsset(cert.file)} target="_blank" rel="noopener noreferrer"
+                            style={{ color: '#5D0D18', textDecoration: 'underline' }}>PDF</a>
+                          {cert.verify && (
+                            <a href={cert.verify} target="_blank" rel="noopener noreferrer"
+                              style={{ color: '#2D5A3D', textDecoration: 'underline' }}>{t('Vérifier', 'Verify')}</a>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             ))}
           </div>
@@ -398,6 +391,7 @@ const Experience = () => {
 
       </div>
     </section>
+    </>
   );
 };
 

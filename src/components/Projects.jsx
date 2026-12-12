@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useLang } from '../i18n/LanguageContext';
+import { PROJECTS_EN } from '../i18n/projectsEn';
 
 /** Chemins public/ → URL correcte en local et sur GitHub Pages */
 const resolveAsset = (path) => {
@@ -25,8 +27,8 @@ const ExternalIcon = () => (
 const CATEGORY_COLORS = {
   'Web App':    { bg: 'rgba(93,13,24,0.07)',    border: 'rgba(93,13,24,0.25)',   text: '#5D0D18' },
   'Backend':    { bg: 'rgba(93,13,24,0.07)',    border: 'rgba(93,13,24,0.25)',   text: '#5D0D18' },
-  'Desktop':    { bg: 'rgba(159,178,172,0.15)', border: 'rgba(159,178,172,0.5)', text: '#5a7a74' },
-  'Jeu':        { bg: 'rgba(159,178,172,0.15)', border: 'rgba(159,178,172,0.5)', text: '#5a7a74' },
+  'Desktop':    { bg: 'rgba(159,178,172,0.15)', border: 'rgba(159,178,172,0.5)', text: '#2D5A3D' },
+  'Jeu':        { bg: 'rgba(159,178,172,0.15)', border: 'rgba(159,178,172,0.5)', text: '#2D5A3D' },
   'Mobile App': { bg: 'rgba(159,178,172,0.12)', border: 'rgba(93,13,24,0.2)',   text: '#5D0D18' },
 };
 
@@ -85,7 +87,7 @@ const ContextBadge = ({ context, compact }) => {
         padding: compact ? '2px 8px' : '3px 10px',
         background: isPersonal ? 'rgba(159,178,172,0.2)' : 'rgba(93,13,24,0.08)',
         border: isPersonal ? '1px solid rgba(159,178,172,0.45)' : '1px solid rgba(93,13,24,0.22)',
-        color: isPersonal ? '#5a7a74' : '#5D0D18',
+        color: isPersonal ? '#2D5A3D' : '#5D0D18',
       }}
     >
       {CONTEXT_META[context].label}
@@ -360,10 +362,16 @@ const projects = [
   },
 ];
 
+const CATEGORY_EN = { 'Web App': 'Web App', 'Backend': 'Backend', 'Desktop': 'Desktop', 'Jeu': 'Game', 'Mobile App': 'Mobile App' };
+
 const Projects = () => {
+  const { t, lang } = useLang();
+  const localize = (p) => (lang === 'en' ? { ...p, ...(PROJECTS_EN[p.id] || {}) } : p);
+  const catLabel = (cat) => (lang === 'en' ? (CATEGORY_EN[cat] || cat) : cat);
   const [filter, setFilter]               = useState('Tous');
   const [demoModal, setDemoModal]         = useState(null);
-  const [detailProject, setDetailProject] = useState(null);
+  const [detailRaw, setDetailProject]     = useState(null);
+  const detailProject = detailRaw ? localize(detailRaw) : null;
   const [titleVisible, setTitleVisible]   = useState(false);
   const [lightboxImage, setLightboxImage]   = useState(null);
   const [showAll, setShowAll]               = useState(false);
@@ -405,20 +413,21 @@ const Projects = () => {
     ? [...projects].sort((a, b) => PRIORITY.indexOf(a.id) - PRIORITY.indexOf(b.id))
     : projects.filter(p => p.category === filter);
 
-  const renderProjectCard = (project, idx) => {
+  const renderProjectCard = (rawProject, idx) => {
+    const project = localize(rawProject);
     const catStyle = CATEGORY_COLORS[project.category] || CATEGORY_COLORS['Web App'];
     return (
       <div
         key={project.id}
         className="project-card-tech reveal-scale flex flex-col"
         style={{ transitionDelay: `${(idx % 3) * 0.08}s`, cursor: 'pointer' }}
-        onClick={() => openDetail(project)}
+        onClick={() => openDetail(rawProject)}
       >
         <div className="px-5 pt-5 pb-4" style={{ borderBottom: '1px solid rgba(159,178,172,0.2)' }}>
           <div className="flex items-center justify-between mb-3 gap-2">
             <span className="font-mono text-xs px-2 py-1 rounded shrink-0"
               style={{ background: catStyle.bg, border: `1px solid ${catStyle.border}`, color: catStyle.text }}>
-              {project.category.toLowerCase().replace(' ', '-')}
+              {catLabel(project.category).toLowerCase().replace(' ', '-')}
             </span>
           </div>
           <div className="flex items-center gap-1.5 mb-4">
@@ -447,7 +456,7 @@ const Projects = () => {
           </div>
           <div className="flex-1" />
           <div className="flex items-center justify-between pt-2" style={{ borderTop: '1px solid rgba(159,178,172,0.2)' }}>
-            <span className="font-mono text-xs" style={{ color: 'rgba(159,178,172,0.7)' }}>cliquer pour les details</span>
+            <span className="font-mono text-xs" style={{ color: 'rgba(159,178,172,0.7)' }}>{t('cliquer pour les détails', 'click for details')}</span>
             <span style={{ color: '#9FB2AC', fontSize: '0.75rem' }}>→</span>
           </div>
         </div>
@@ -461,10 +470,10 @@ const Projects = () => {
 
         <div className="text-center mb-16">
           <h2 className={`section-title section-title-tech ${titleVisible ? 'visible' : ''}`}>
-            Mes Projets
+            {t('Mes Projets', 'My Projects')}
           </h2>
           <p className="mt-6 text-base max-w-2xl mx-auto reveal" style={{ color: '#6B7280' }}>
-            Mes réalisations — du développement front end à l&apos;analyse et conception logicielle.
+            {t("Mes réalisations — du développement front end à l'analyse et conception logicielle.", 'My work — from front end development to software analysis and design.')}
           </p>
         </div>
 
@@ -483,7 +492,7 @@ const Projects = () => {
                   fontWeight: active ? '600' : '400',
                 }}>
                 {active && <span style={{ marginRight: '4px', color: '#9FB2AC' }}>{'>'}</span>}
-                {cat}
+                {cat === 'Tous' ? t('Tous', 'All') : catLabel(cat)}
               </button>
             );
           })}
@@ -491,7 +500,7 @@ const Projects = () => {
 
         {filtered.length === 0 ? (
           <p className="text-center font-mono text-sm reveal" style={{ color: '#9FB2AC' }}>
-            Aucun projet ne correspond a ce filtre.
+            {t('Aucun projet ne correspond à ce filtre.', 'No project matches this filter.')}
           </p>
         ) : (
           <>
@@ -509,7 +518,7 @@ const Projects = () => {
                     background: showAll ? 'rgba(93,13,24,0.1)' : 'rgba(93,13,24,0.06)',
                     color: '#5D0D18',
                   }}>
-                  {showAll ? '— Voir moins' : `+ Voir tous les projets (${filtered.length - 3} de plus)`}
+                  {showAll ? t('— Voir moins', '— Show less') : t(`+ Voir tous les projets (${filtered.length - 3} de plus)`, `+ View all projects (${filtered.length - 3} more)`)}
                 </button>
               </div>
             )}
@@ -518,9 +527,9 @@ const Projects = () => {
 
         <div className="text-center mt-16 reveal">
           <p className="font-mono text-sm mb-5" style={{ color: 'rgba(159,178,172,0.8)' }}>
-            <span style={{ color: '#5D0D18' }}>{'// '}</span>interesse(e) par mon profil ?
+            <span style={{ color: '#5D0D18' }}>{'// '}</span>{t('intéressé(e) par mon profil ?', 'interested in my profile?')}
           </p>
-          <a href="#contact" className="btn-primary">Me contacter</a>
+          <a href="mailto:estherbongui@gmail.com" className="btn-primary">{t('Me contacter', 'Contact me')}</a>
         </div>
       </div>
 
@@ -561,7 +570,7 @@ const Projects = () => {
                       border: `1px solid ${(CATEGORY_COLORS[detailProject.category] || CATEGORY_COLORS['Web App']).border}`,
                       color: (CATEGORY_COLORS[detailProject.category] || CATEGORY_COLORS['Web App']).text,
                     }}>
-                    {detailProject.category}
+                    {catLabel(detailProject.category)}
                   </span>
                 </div>
                 <div className="flex items-start justify-between gap-3 mb-1">
@@ -573,7 +582,7 @@ const Projects = () => {
                 <p className="text-sm" style={{ color: '#6B7280' }}>
                   {detailProject.context === 'academique'
                     ? "Université du Québec à Rimouski — Lévis, QC"
-                    : "Projet réalisé en autonomie"}
+                    : t("Projet réalisé en autonomie", "Independent project")}
                 </p>
                 <div className="mt-4" style={{ borderBottom: '2px solid rgba(93,13,24,0.15)' }} />
               </div>
@@ -581,7 +590,7 @@ const Projects = () => {
               {detailProject.objectif && (
                 <div className="mb-6">
                   <h4 className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: '#5D0D18' }}>
-                    Objectif
+                    {t('Objectif', 'Objective')}
                   </h4>
                   <p className="text-sm leading-relaxed" style={{ color: '#5D0D18', lineHeight: '1.75', fontWeight: 500 }}>
                     {detailProject.objectif}
@@ -592,7 +601,7 @@ const Projects = () => {
               {/* Section 1 : Presentation */}
               <div className="mb-6">
                 <h4 className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: '#5D0D18' }}>
-                  Présentation
+                  {t('Présentation', 'Overview')}
                 </h4>
                 <p className="text-sm leading-relaxed text-justify" style={{ color: '#4B5563', lineHeight: '1.85' }}>
                   {detailProject.description}
@@ -602,7 +611,7 @@ const Projects = () => {
               {/* Section 2 : Realisations */}
               <div className="mb-6">
                 <h4 className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#5D0D18' }}>
-                  Réalisations clés
+                  {t('Réalisations clés', 'Key achievements')}
                 </h4>
                 <ul className="space-y-2">
                   {detailProject.highlights.map((point, i) => (
@@ -617,7 +626,7 @@ const Projects = () => {
               {/* Section 3 : Stack technique */}
               <div className="mb-6">
                 <h4 className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#5D0D18' }}>
-                  Technologies utilisées
+                  {t('Technologies utilisées', 'Technologies used')}
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {detailProject.technologies.map((tech) => (
@@ -630,7 +639,7 @@ const Projects = () => {
               {detailProject.images && detailProject.images.length > 0 && (
                 <div className="mb-6">
                   <h4 className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: '#5D0D18' }}>
-                    Aperçus
+                    {t('Aperçus', 'Previews')}
                   </h4>
                   <div className="grid grid-cols-2 gap-3">
                     {detailProject.images.map((src, i) => {
@@ -645,7 +654,7 @@ const Projects = () => {
                     );})}
                   </div>
                   <p className="font-mono text-xs mt-2" style={{ color: 'rgba(159,178,172,0.6)' }}>
-                    Cliquer sur une image pour l&apos;agrandir
+                    {t("Cliquer sur une image pour l'agrandir", 'Click an image to enlarge it')}
                   </p>
                 </div>
               )}
@@ -660,7 +669,7 @@ const Projects = () => {
                     detailProject.github[key] === 'not-available' ? (
                       <span key={key} className="flex items-center gap-1.5 font-mono text-xs"
                         style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid rgba(159,178,172,0.3)', color: 'rgba(93,13,24,0.35)' }}>
-                        <GithubIcon />{key === 'frontend' ? 'Front' : 'Back'} — bientot disponible
+                        <GithubIcon />{key === 'frontend' ? 'Front' : 'Back'} — {t('bientôt disponible', 'coming soon')}
                       </span>
                     ) : (
                       <a key={key} href={detailProject.github[key]} target="_blank" rel="noopener noreferrer"
@@ -673,13 +682,13 @@ const Projects = () => {
                 ) : detailProject.github === 'not-available' ? (
                   <span className="flex items-center gap-1.5 font-mono text-xs"
                     style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid rgba(159,178,172,0.3)', color: 'rgba(93,13,24,0.35)' }}>
-                    <GithubIcon /> Code source — bientot disponible
+                    <GithubIcon /> {t('Code source — bientôt disponible', 'Source code — coming soon')}
                   </span>
                 ) : (
                   <a href={detailProject.github} target="_blank" rel="noopener noreferrer"
                     className="flex items-center gap-1.5 font-mono text-xs transition-all hover:scale-105"
                     style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid rgba(93,13,24,0.3)', background: 'rgba(93,13,24,0.05)', color: '#5D0D18', textDecoration: 'none' }}>
-                    <GithubIcon /> Code source
+                    <GithubIcon /> {t('Code source', 'Source code')}
                   </a>
                 )}
 
@@ -687,12 +696,12 @@ const Projects = () => {
                   <button onClick={(e) => { closeDetail(); openDemo(detailProject.demo, e); }}
                     className="flex items-center gap-1.5 font-mono text-xs transition-all hover:scale-105"
                     style={{ padding: '6px 14px', borderRadius: '6px', border: '1px solid rgba(93,13,24,0.4)', background: 'rgba(93,13,24,0.08)', color: '#5D0D18', cursor: 'pointer', fontWeight: '600' }}>
-                    <ExternalIcon /> Voir la démonstration
+                    <ExternalIcon /> {t('Voir la démonstration', 'View demo')}
                   </button>
                 ) : (
                   <span className="flex items-center gap-1.5 font-mono text-xs"
                     style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid rgba(159,178,172,0.3)', color: 'rgba(93,13,24,0.35)' }}>
-                    <ExternalIcon /> Démonstration — bientot disponible
+                    <ExternalIcon /> {t('Démonstration — bientôt disponible', 'Demo — coming soon')}
                   </span>
                 )}
               </div>
@@ -727,7 +736,7 @@ const Projects = () => {
               {demoModal.endsWith('.mkv') || demoModal.endsWith('.mp4') ? (
                 <video controls className="w-full rounded-lg" autoPlay style={{ maxHeight: '70vh' }}>
                   <source src={demoModal} type="video/mp4" />
-                  Votre navigateur ne supporte pas la lecture video.
+                  {t('Votre navigateur ne supporte pas la lecture vidéo.', 'Your browser does not support video playback.')}
                 </video>
               ) : (
                 <iframe src={demoModal} className="w-full rounded-lg" style={{ height: '70vh' }} title="Demonstration" />

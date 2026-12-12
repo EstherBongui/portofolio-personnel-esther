@@ -1,18 +1,35 @@
 import React, { useState } from 'react';
+import { useLang } from '../i18n/LanguageContext';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { lang, setLang, t } = useLang();
 
   const navLinks = [
-    { name: 'Accueil',      href: '#home'       },
-    { name: 'À propos',    href: '#about'      },
-    { name: 'Compétences', href: '#skills'     },
-    { name: 'Projets',      href: '#projects'   },
-    { name: 'Prix',         href: '#awards'     },
-    { name: 'Expérience',  href: '#experience' },
-    { name: 'Certifications', href: '#certifications' },
-    { name: 'Contact',      href: '#contact'    },
+    { name: t('Accueil','Home'),      href: '#home'       },
+    { name: t('À propos','About'),    href: '#about'      },
+    { name: t('Compétences','Skills'), href: '#skills'     },
+    { name: t('Projets','Projects'),      href: '#projects'   },
+    { name: t('Prix','Awards'),         href: '#awards'     },
+    { name: t('Expérience','Experience'),  href: '#experience' },
+    { name: t('Certifications','Certifications'), href: '#certifications' },
   ];
+
+  const LangSwitch = () => (
+    <div className="flex items-center font-mono text-lg" style={{ border: '2px solid #2D5A3D' }}>
+      {['fr', 'en'].map((l) => (
+        <button key={l} type="button" onClick={() => setLang(l)}
+          aria-label={l === 'fr' ? 'Français' : 'English'}
+          style={{
+            padding: '0 10px', cursor: 'pointer', border: 'none',
+            background: lang === l ? '#2D5A3D' : 'transparent',
+            color: lang === l ? '#FFF9EB' : '#2D5A3D',
+          }}>
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <header className="header-nav">
@@ -27,7 +44,7 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -37,10 +54,12 @@ const Header = () => {
                 {link.name}
               </a>
             ))}
+            <LangSwitch />
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-3">
+            <LangSwitch />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="text-gray-600 hover:text-primary focus:outline-none"

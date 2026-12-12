@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
+import { useLang } from '../i18n/LanguageContext';
 
 const Contact = () => {
+  const { t } = useLang();
   useEffect(() => {
     const els = document.querySelectorAll('#contact .reveal, #contact .reveal-scale, #contact .reveal-left, #contact .reveal-right');
     const obs = new IntersectionObserver(
@@ -29,8 +31,8 @@ const Contact = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
       ),
-      label: 'Localisation',
-      value: 'Lévis, Québec, Canada',
+      label: t('Localisation', 'Location'),
+      value: t('Lévis, Québec, Canada', 'Lévis, Quebec, Canada'),
       href: '#',
     },
   ];
@@ -41,10 +43,9 @@ const Contact = () => {
 
         {/* Title */}
         <div className="text-center mb-16 reveal">
-<h2 className="section-title">Contactez-moi</h2>
+<h2 className="section-title">{t('Contactez-moi', 'Contact me')}</h2>
           <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            Vous souhaitez discuter d&apos;une opportunité de carrière ou d&apos;un projet ?
-            Je serai ravie d&apos;échanger avec vous.
+            {t("Vous souhaitez discuter d'une opportunité de carrière ou d'un projet ? Je serai ravie d'échanger avec vous.", "Want to discuss a career opportunity or a project? I'd be happy to talk with you.")}
           </p>
         </div>
 
@@ -80,7 +81,7 @@ const Contact = () => {
           {/* Social + CTA */}
           <div className="text-center reveal">
             <p className="font-mono text-sm mb-6" style={{ color: 'rgba(159,178,172,0.8)' }}>
-              <span style={{ color: '#5D0D18' }}>{'// '}</span>retrouvez-moi aussi sur
+              <span style={{ color: '#5D0D18' }}>{'// '}</span>{t('retrouvez-moi aussi sur', 'find me on')}
             </p>
 
             <div className="flex justify-center gap-4 mb-10">
@@ -116,7 +117,7 @@ const Contact = () => {
             </div>
 
             <a href="mailto:estherbongui@gmail.com" className="btn-primary">
-              Envoyer un message
+              {t('Envoyer un message', 'Send a message')}
             </a>
           </div>
         </div>

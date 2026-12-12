@@ -1,12 +1,22 @@
 import React, { useState, useEffect } from 'react';
+import { useLang } from '../i18n/LanguageContext';
 
-const ROLES = [
-  'Développeuse Front End',
-  'Analyste en informatique',
-  "Développeuse d'applications mobiles",
-  'Passionnée de React & UI',
-  'Diplômée UQAR',
-];
+const ROLES = {
+  fr: [
+    'Développeuse Front End',
+    'Analyste en informatique',
+    "Développeuse d'applications mobiles",
+    'Passionnée de React & UI',
+    'Diplômée UQAR',
+  ],
+  en: [
+    'Front End Developer',
+    'IT Analyst',
+    'Mobile App Developer',
+    'React & UI enthusiast',
+    'UQAR Graduate',
+  ],
+};
 
 const PARTICLES = [
   { symbol: '<>',  top: '12%', left: '4%',  duration: '5s',  delay: '0s',   opacity: 0.3,  size: '1.1rem' },
@@ -41,84 +51,20 @@ const MailIcon = () => (
   </svg>
 );
 
-const TERMINAL_LINES = [
-  { delay: 400,  text: '$ npm run portfolio --env=prod', color: 'rgba(93,13,24,0.7)' },
-  { delay: 1100, text: '> Initialisation...', color: '#9FB2AC' },
-  { delay: 1800, text: '> Stack chargée : C#, React, .NET  ✓', color: '#28C840' },
-  { delay: 2600, text: '> Microservices connectés          ✓', color: '#28C840' },
-  { delay: 3400, text: '> 10 projets indexés               ✓', color: '#28C840' },
-  { delay: 4200, text: '> 2 prix chargés                   ✓', color: '#28C840' },
-  { delay: 4900, text: '> 8 certifications indexées        ✓', color: '#28C840' },
-  { delay: 5600, text: '> Diplôme UQAR                     ✓', color: '#28C840' },
-  { delay: 6300, text: '> Portfolio déployé                ✓', color: '#9FB2AC' },
-  { delay: 7000, text: '$ _', color: 'rgba(93,13,24,0.5)' },
-];
-
-const TerminalBlock = () => {
-  const [visibleLines, setVisibleLines] = useState([]);
-
-  useEffect(() => {
-    const timers = TERMINAL_LINES.map((line, i) =>
-      setTimeout(() => setVisibleLines(prev => [...prev, i]), line.delay)
-    );
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  return (
-    <div className="relative w-full max-w-sm">
-      {/* Offset decorative borders */}
-      <div className="absolute rounded-2xl" style={{ top: '20px', right: '-10px', width: '100%', height: '100%', border: '1px solid rgba(159,178,172,0.35)' }} />
-      <div className="absolute rounded-2xl" style={{ top: '10px', right: '-5px', width: '100%', height: '100%', border: '1px dashed rgba(93,13,24,0.15)' }} />
-
-      {/* Terminal window */}
-      <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl corner-bracket"
-        style={{ background: 'rgba(255,249,235,0.96)', backdropFilter: 'blur(12px)', border: '1px solid rgba(159,178,172,0.4)' }}>
-
-        {/* Title bar */}
-        <div className="flex items-center gap-1.5 px-4 py-3"
-          style={{ borderBottom: '1px solid rgba(159,178,172,0.25)', background: 'rgba(93,13,24,0.03)' }}>
-          <span className="w-3 h-3 rounded-full" style={{ background: '#FF5F57' }} />
-          <span className="w-3 h-3 rounded-full" style={{ background: '#FEBC2E' }} />
-          <span className="w-3 h-3 rounded-full" style={{ background: '#28C840' }} />
-          <span className="font-mono text-xs ml-2" style={{ color: 'rgba(93,13,24,0.4)' }}>
-            ~/esther-bongui/portfolio
-          </span>
-        </div>
-
-        {/* Terminal body */}
-        <div className="p-5 font-mono text-sm space-y-2" style={{ minHeight: '240px' }}>
-          {TERMINAL_LINES.map((line, i) =>
-            visibleLines.includes(i) ? (
-              <div key={i} style={{ color: line.color, opacity: 1, transition: 'opacity 0.3s ease' }}>
-                {line.text}
-              </div>
-            ) : null
-          )}
-          {visibleLines.length < TERMINAL_LINES.length && (
-            <span className="typing-cursor" />
-          )}
-        </div>
-
-        {/* Status bar */}
-        <div className="px-5 py-2 font-mono text-xs flex items-center justify-between"
-          style={{ borderTop: '1px solid rgba(93,13,24,0.08)', background: 'rgba(93,13,24,0.03)', color: 'rgba(93,13,24,0.45)' }}>
-          <span style={{ color: '#28C840' }}>● online</span>
-          <span>UQAR · Lévis, QC</span>
-          <span>Diplômée 2026</span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const Hero = () => {
+  const { t, lang } = useLang();
   const [displayedText, setDisplayedText] = useState('');
   const [roleIndex, setRoleIndex]         = useState(0);
   const [isDeleting, setIsDeleting]       = useState(false);
   const [isPaused, setIsPaused]           = useState(false);
 
   useEffect(() => {
-    const currentRole = ROLES[roleIndex];
+    setDisplayedText(''); setRoleIndex(0); setIsDeleting(false); setIsPaused(false);
+  }, [lang]);
+
+  useEffect(() => {
+    const roles = ROLES[lang];
+    const currentRole = roles[roleIndex % roles.length];
     if (isPaused) {
       const t = setTimeout(() => { setIsPaused(false); setIsDeleting(true); }, 2200);
       return () => clearTimeout(t);
@@ -126,7 +72,7 @@ const Hero = () => {
     if (isDeleting) {
       if (displayedText.length === 0) {
         setIsDeleting(false);
-        setRoleIndex(prev => (prev + 1) % ROLES.length);
+        setRoleIndex(prev => (prev + 1) % roles.length);
         return;
       }
       const t = setTimeout(() => setDisplayedText(prev => prev.slice(0, -1)), 40);
@@ -138,7 +84,7 @@ const Hero = () => {
     }
     const t = setTimeout(() => setDisplayedText(currentRole.slice(0, displayedText.length + 1)), 80);
     return () => clearTimeout(t);
-  }, [displayedText, roleIndex, isDeleting, isPaused]);
+  }, [displayedText, roleIndex, isDeleting, isPaused, lang]);
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
@@ -152,43 +98,43 @@ const Hero = () => {
       </div>
 
       <div className="section-container relative z-10">
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-14 items-center">
+        <div className="grid gap-8 items-center max-w-3xl mx-auto">
 
           {/* Left — text */}
-          <div className="space-y-5">
+          <div className="space-y-5 text-center">
             
             <div className="space-y-1">
               <h1 className="text-6xl md:text-7xl font-bold font-heading leading-tight neon-text" style={{ color: '#5D0D18' }}>
                 Hello,
               </h1>
               <h1 className="text-4xl md:text-5xl font-bold font-heading leading-tight" style={{ color: '#5D0D18' }}>
-                Je suis{" "}
-                <span style={{ textDecoration: 'underline', textDecorationColor: '#9FB2AC', textUnderlineOffset: '6px' }}>
+                {t('Je suis', "I'm")}{" "}
+                <span style={{ textDecoration: 'underline', textDecorationColor: '#2D5A3D', textUnderlineOffset: '6px' }}>
                   Esther Rolina Bongui
                 </span>!
               </h1>
             </div>
 
-            <div className="flex items-center font-mono text-lg font-semibold h-8" style={{ color: '#9FB2AC' }}>
+            <div className="flex items-center justify-center font-mono text-lg font-semibold h-8" style={{ color: '#2D5A3D' }}>
               <span style={{ color: 'rgba(93,13,24,0.4)', marginRight: '6px' }}>{">"}</span>
               <span>{displayedText}</span>
               <span className="typing-cursor" />
             </div>
 
-            <div className="flex items-center gap-3 py-1">
+            <div className="flex items-center justify-center gap-3 py-1">
               <div className="h-px flex-1 max-w-16" style={{ background: 'linear-gradient(to right, transparent, #5D0D18)' }} />
               <span className="w-2 h-2 rotate-45 border" style={{ borderColor: '#9FB2AC' }} />
-              <span className="font-mono text-xs tracking-widest" style={{ color: 'rgba(159,178,172,0.7)' }}>CODER · CONSTRUIRE · APPRENDRE</span>
+              <span className="font-mono text-xs tracking-widest" style={{ color: 'rgba(159,178,172,0.7)' }}>{t('CODER · CONSTRUIRE · APPRENDRE', 'CODE · BUILD · LEARN')}</span>
               <span className="w-2 h-2 rotate-45 border" style={{ borderColor: '#9FB2AC' }} />
               <div className="h-px flex-1 max-w-16" style={{ background: 'linear-gradient(to left, transparent, #5D0D18)' }} />
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href="#projects" className="btn-primary">Voir mes projets</a>
-              <a href="#contact" className="btn-secondary">Me contacter</a>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <a href="#projects" className="btn-primary">{t('Voir mes projets', 'View my projects')}</a>
+              <a href="mailto:estherbongui@gmail.com" className="btn-secondary">{t('Me contacter', 'Contact me')}</a>
             </div>
 
-            <div className="flex gap-5 pt-1">
+            <div className="flex justify-center gap-5 pt-1">
               {[
                 { href: 'https://github.com/EstherBongui', icon: <GithubIcon />, label: 'GitHub' },
                 { href: 'http://www.linkedin.com/in/esther-bongui-308b88323', icon: <LinkedinIcon />, label: 'LinkedIn' },
@@ -204,11 +150,6 @@ const Hero = () => {
                 >{icon}</a>
               ))}
             </div>
-          </div>
-
-          {/* Right — terminal */}
-          <div className="relative flex justify-center md:justify-end">
-            <TerminalBlock />
           </div>
 
         </div>

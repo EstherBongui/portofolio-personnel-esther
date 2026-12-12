@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLang } from '../i18n/LanguageContext';
 
 const TrophyIcon = () => (
   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,7 +49,27 @@ const AWARDS = [
   },
 ];
 
+const AWARDS_EN = {
+  1: {
+    title: 'First Prize',
+    subtitle: 'University Computer Science Bachelor category - Lévis',
+    description: 'First prize in the University Computer Science Bachelor category (Lévis) for the AnatOasis project, an interactive microservices-based application for learning human anatomy.',
+    extraLinkLabel: 'Award ceremony photo',
+    date: 'April 2026',
+    org: 'Université du Québec à Rimouski',
+  },
+  2: {
+    title: 'Public Choice Award Lévis',
+    subtitle: 'Public vote - all categories',
+    description: 'Award given by public vote during the competition featuring engineering, computer science and entrepreneurship projects.',
+    extraLinkLabel: 'Forum in pictures',
+    date: 'April 2026',
+    org: 'Université du Québec à Rimouski',
+  },
+};
+
 const Awards = () => {
+  const { t, lang } = useLang();
   const titleRef = useRef(null);
   const [titleVisible, setTitleVisible] = useState(false);
 
@@ -81,10 +102,10 @@ const Awards = () => {
             ref={titleRef}
             className={`section-title section-title-tech ${titleVisible ? 'visible' : ''}`}
           >
-            Prix &amp; Distinctions
+            {t('Prix & Distinctions', 'Awards & Distinctions')}
           </h2>
           <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            Reconnaissances obtenues dans le cadre de compétitions académiques et d&apos;innovation.
+            {t("Reconnaissances obtenues dans le cadre de compétitions académiques et d'innovation.", 'Recognitions earned through academic and innovation competitions.')}
           </p>
         </div>
 
@@ -99,13 +120,15 @@ const Awards = () => {
               Forum Innovation UQAR (Fi3e)
             </span>
             <span className="w-1 h-1 rounded-full" style={{ background: 'rgba(159,178,172,0.8)' }} />
-            <span className="font-mono text-xs" style={{ color: '#9FB2AC' }}>Avril 2026</span>
+            <span className="font-mono text-xs" style={{ color: '#2D5A3D' }}>{t('Avril 2026', 'April 2026')}</span>
           </div>
         </div>
 
         {/* Awards grid */}
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {AWARDS.map((award, idx) => (
+          {AWARDS.map((baseAward, idx) => {
+            const award = lang === 'en' ? { ...baseAward, ...AWARDS_EN[baseAward.id] } : baseAward;
+            return (
             <div
               key={award.id}
               className={`reveal-scale corner-bracket rounded-2xl p-8 transition-all duration-350 ${idx === 0 ? 'delay-100' : 'delay-200'}`}
@@ -189,7 +212,8 @@ const Awards = () => {
                 </span>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

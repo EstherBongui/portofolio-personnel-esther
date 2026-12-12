@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLang } from '../i18n/LanguageContext';
 
 const KEY_SKILLS = [
-  { name: 'C#',         category: 'Langage',         desc: 'Langage principal'    },
-  { name: 'React',      category: 'Framework',        desc: 'Frontend moderne'     },
-  { name: 'ASP.NET',    category: 'Framework',        desc: 'Backend .NET'         },
-  { name: 'JavaScript', category: 'Langage',         desc: 'Web fondamental'      },
-  { name: 'HTML / CSS', category: 'Langage',         desc: 'Intégration web'      },
-  { name: 'MySQL',      category: 'Base de données',  desc: 'Base relationnelle'   },
+  { name: 'C#',         category: ['Langage', 'Language'],            desc: ['Langage principal', 'Main language'] },
+  { name: 'React',      category: ['Framework', 'Framework'],         desc: ['Frontend moderne', 'Modern frontend'] },
+  { name: 'ASP.NET',    category: ['Framework', 'Framework'],         desc: ['Backend .NET', '.NET backend'] },
+  { name: 'JavaScript', category: ['Langage', 'Language'],            desc: ['Web fondamental', 'Web fundamentals'] },
+  { name: 'HTML / CSS', category: ['Langage', 'Language'],            desc: ['Intégration web', 'Web integration'] },
+  { name: 'MySQL',      category: ['Base de données', 'Database'],    desc: ['Base relationnelle', 'Relational database'] },
 ];
 
 const OTHER = [
@@ -42,16 +43,18 @@ const OTHER = [
   { name: 'Redux Toolkit',    accent: false },
   { name: 'Axios',            accent: true  },
   { name: 'CI/CD',            accent: false },
-  { name: 'Tests unitaires',  accent: true  },
+  { name: 'Tests unitaires',  en: 'Unit testing', accent: true  },
   { name: 'Agile (Scrum)',    accent: false },
   { name: 'Clean Architecture', accent: true },
   { name: 'MVVM',             accent: false },
   { name: 'NoSQL',            accent: true  },
   { name: 'XML',              accent: false },
-  { name: 'Assembleur MASM',  accent: true  },
+  { name: 'Assembleur MASM',  en: 'MASM Assembly', accent: true  },
 ];
 
 const Skills = () => {
+  const { t, lang } = useLang();
+  const i = lang === 'en' ? 1 : 0;
   const titleRef = useRef(null);
   const [titleVisible, setTitleVisible] = useState(false);
 
@@ -81,10 +84,10 @@ const Skills = () => {
         {/* Title */}
         <div className="text-center mb-16 reveal">
           <h2 ref={titleRef} className={`section-title section-title-tech ${titleVisible ? 'visible' : ''}`}>
-            Mes Compétences
+            {t('Mes Compétences', 'My Skills')}
           </h2>
           <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            Compétences acquises à travers mes projets académiques et mon apprentissage continu.
+            {t('Compétences acquises à travers mes projets académiques et mon apprentissage continu.', 'Skills gained through my academic projects and continuous learning.')}
           </p>
         </div>
 
@@ -93,7 +96,7 @@ const Skills = () => {
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
             <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              Compétences Clés
+              {t('Compétences Clés', 'Key Skills')}
             </h3>
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
           </div>
@@ -120,10 +123,10 @@ const Skills = () => {
                 }}
               >
                 <span className="font-heading font-bold text-base" style={{ color: '#5D0D18' }}>{skill.name}</span>
-                <span className="font-mono text-xs" style={{ color: '#9FB2AC' }}>{skill.desc}</span>
+                <span className="font-mono text-xs" style={{ color: '#9FB2AC' }}>{skill.desc[i]}</span>
                 <span className="font-mono text-xs px-2 py-0.5 rounded self-start mt-1"
                   style={{ background: 'rgba(93,13,24,0.06)', border: '1px solid rgba(93,13,24,0.12)', color: 'rgba(93,13,24,0.5)' }}>
-                  {skill.category}
+                  {skill.category[i]}
                 </span>
               </div>
             ))}
@@ -137,15 +140,15 @@ const Skills = () => {
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
             <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              Outils, Technologies &amp; Concepts
+              {t('Outils, Technologies & Concepts', 'Tools, Technologies & Concepts')}
             </h3>
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {OTHER.map((item) => (
               <span key={item.name} className="tech-badge">
-                <span style={{ color: item.accent ? '#5D0D18' : '#9FB2AC' }}>&#9658;</span>
-                {item.name}
+                <span style={{ color: item.accent ? '#5D0D18' : '#2D5A3D' }}>&#9658;</span>
+                {lang === 'en' && item.en ? item.en : item.name}
               </span>
             ))}
           </div>
