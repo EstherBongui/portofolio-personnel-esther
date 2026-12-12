@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 const ROLES = [
   'Développeuse Front End',
   'Analyste en informatique',
+  "Développeuse d'applications mobiles",
   'Passionnée de React & UI',
   'Diplômée UQAR',
 ];
@@ -47,7 +48,7 @@ const TERMINAL_LINES = [
   { delay: 2600, text: '> Microservices connectés          ✓', color: '#28C840' },
   { delay: 3400, text: '> 10 projets indexés               ✓', color: '#28C840' },
   { delay: 4200, text: '> 2 prix chargés                   ✓', color: '#28C840' },
-  { delay: 4900, text: '> 4 certifications indexées        ✓', color: '#28C840' },
+  { delay: 4900, text: '> 8 certifications indexées        ✓', color: '#28C840' },
   { delay: 5600, text: '> Diplôme UQAR                     ✓', color: '#28C840' },
   { delay: 6300, text: '> Portfolio déployé                ✓', color: '#9FB2AC' },
   { delay: 7000, text: '$ _', color: 'rgba(93,13,24,0.5)' },
@@ -163,7 +164,7 @@ const Hero = () => {
               <h1 className="text-4xl md:text-5xl font-bold font-heading leading-tight" style={{ color: '#5D0D18' }}>
                 Je suis{" "}
                 <span style={{ textDecoration: 'underline', textDecorationColor: '#9FB2AC', textUnderlineOffset: '6px' }}>
-                  Esther Bongui
+                  Esther Rolina Bongui
                 </span>!
               </h1>
             </div>
@@ -173,12 +174,6 @@ const Hero = () => {
               <span>{displayedText}</span>
               <span className="typing-cursor" />
             </div>
-
-            <p className="text-base md:text-lg leading-relaxed max-w-lg" style={{ color: '#6B7280' }}>
-              Je ne me contente pas d&apos;écrire du code - je conçois des expériences.
-              Full Stack avec C#, React &amp; .NET, je transforme des idées complexes en solutions
-              élégantes. Chaque ligne de code est une intention.
-            </p>
 
             <div className="flex items-center gap-3 py-1">
               <div className="h-px flex-1 max-w-16" style={{ background: 'linear-gradient(to right, transparent, #5D0D18)' }} />

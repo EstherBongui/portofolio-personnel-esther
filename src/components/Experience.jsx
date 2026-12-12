@@ -5,7 +5,7 @@ const EXPERIENCES = [
     id: 5,
     title: 'Conseillère aux ventes',
     company: 'CAA-Québec · Centre de voyages',
-    location: 'Brossard, QC',
+    location: 'Lévis, QC',
     period: 'Novembre 2026 – Présent',
     points: [
       "Accueillir et conseiller la clientèle du centre de voyages de façon chaleureuse et personnalisée",
@@ -119,6 +119,38 @@ const CERTIFICATIONS = [
     file: 'certifications/Coursera_2LHYYAB5PFCP.pdf',
     verify: 'https://www.coursera.org/account/accomplishments/verify/2LHYYAB5PFCP',
   },
+  {
+    id: 5,
+    title: 'Introduction to Databases for Back-End Development',
+    issuer: 'Meta · Coursera',
+    period: 'Septembre 2026',
+    file: 'certifications/Coursera_LUZSLZGY6L9W.pdf',
+    verify: 'https://coursera.org/verify/LUZSLZGY6L9W',
+  },
+  {
+    id: 6,
+    title: 'Introduction to DevOps',
+    issuer: 'IBM · Coursera',
+    period: 'Septembre 2026',
+    file: 'certifications/Coursera_9DCCI6DT298O.pdf',
+    verify: 'https://coursera.org/verify/9DCCI6DT298O',
+  },
+  {
+    id: 7,
+    title: 'Introduction to Cloud Computing',
+    issuer: 'IBM · Coursera',
+    period: 'Octobre 2026',
+    file: 'certifications/Coursera_ZXD5353OUZ77.pdf',
+    verify: 'https://coursera.org/verify/ZXD5353OUZ77',
+  },
+  {
+    id: 8,
+    title: 'Django Web Framework',
+    issuer: 'Meta · Coursera',
+    period: 'Novembre 2026',
+    file: 'certifications/Coursera_Q2GQPOALW5MA.pdf',
+    verify: 'https://coursera.org/verify/Q2GQPOALW5MA',
+  },
 ];
 
 const resolveAsset = (path) => {
@@ -138,7 +170,7 @@ const Experience = () => {
     );
     els.forEach(el => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [showAllExp]);
 
   return (
     <section id="experience" style={{ background: '#FFF9EB' }}>

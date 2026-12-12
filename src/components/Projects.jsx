@@ -386,7 +386,7 @@ const Projects = () => {
     );
     els.forEach(el => obs.observe(el));
     return () => obs.disconnect();
-  }, [filter]);
+  }, [filter, showAll]);
 
   useEffect(() => {
     const el = document.querySelector('#projects .section-title-tech');

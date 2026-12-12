@@ -68,12 +68,12 @@ const Illustration = () => (
 );
 
 const VALUE_POINTS = [
-  "Des sites et applications qui fonctionnent de bout en bout, de l’écran que l’on voit aux données qui tournent en arrière-plan.",
-  "Des parcours utilisateurs simples : connexion sécurisée, formulaires clairs, tableaux de bord utiles.",
-  "Des projets livrés proprement : analyse, conception, développement, tests et améliorations continues.",
-  "La capacité de relier plusieurs briques (web, mobile, bases de données, API) pour une solution cohérente.",
-  "Une façon de travailler en équipe, échanges réguliers, documentation, respect des délais, sans jargon inutile.",
-  "Une curiosité technique : j’explore de nouveaux outils tout en gardant le cap sur la fiabilité et la qualité.",
+  "Développeuse front end diplômée de l'UQAR, je construis des interfaces soignées et des solutions bien pensées, en gardant l'utilisateur au centre.",
+  "Développeuse d'applications mobiles (React Native, Expo), je conçois des expériences fluides, de l'idée à l'application utilisable au quotidien.",
+  "Analytique et méthodique, je transforme des besoins complexes en fonctionnalités claires, documentées et maintenables.",
+  "Curieuse par nature et en formation continue, j'évolue activement en cloud, DevOps et frameworks modernes — parce que rester à jour, c'est rester pertinente.",
+  "À l'aise en équipe comme en autonomie, je communique avec clarté, je m'adapte rapidement et je livre ce que je promets.",
+  "Je cherche à rejoindre une équipe où la rigueur technique et l'envie de bien faire sont des valeurs partagées.",
 ];
 
 const About = () => {
@@ -100,8 +100,7 @@ const About = () => {
           <div className="space-y-6 reveal-right">
             <div>
               <p className="text-sm md:text-base leading-relaxed mb-5" style={{ color: '#6B7280' }}>
-                Mon profil technique, expliqué simplement - pour les équipes, les recruteurs et les partenaires
-                qui ne codent pas au quotidien.
+                Développeuse front end, développeuse d'applications mobiles & analyste — voici ce que je vous apporte.
               </p>
             </div>
             <ul className="space-y-4">
