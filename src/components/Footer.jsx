@@ -39,7 +39,7 @@ const Footer = () => {
     <footer style={{ background: '#1F3D2B', borderTop: '2px solid #2D5A3D' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-        <div className="grid md:grid-cols-2 gap-10 mb-10">
+        <div className="grid gap-10 mb-10">
 
           {/* Brand */}
           <div>
@@ -66,24 +66,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Contact info */}
-          <div>
-            <p className="font-mono text-xs tracking-widest uppercase mb-4" style={{ color: 'rgba(159,178,172,0.7)' }}>
-              Contact
-            </p>
-            <ul className="space-y-3">
-              {[
-                { icon: '>', value: 'estherbongui@gmail.com' },
-                { icon: '>', value: 'Lévis, Québec, Canada'  },
-                { icon: '>', value: t('UQAR — Baccalauréat en informatique (diplômée)', 'UQAR — Bachelor in Computer Science (graduate)') },
-              ].map(({ icon, value }) => (
-                <li key={value} className="flex items-center gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                  <span>{icon}</span>
-                  <span>{value}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* Divider */}
@@ -92,11 +74,9 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-mono text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>
-            © {year} Esther Rolina Bongui — {t('Tous droits réservés', 'All rights reserved')}
+            © {year} - {t('Tous droits réservés', 'All rights reserved')}
           </p>
-          <p className="font-mono text-xs" style={{ color: 'rgba(159,178,172,0.5)' }}>
-            Built with React + Vite + Tailwind
-          </p>
+          
           <a href="#home"
             className="w-9 h-9 flex items-center justify-center rounded-lg transition-all duration-300 hover:scale-110"
             style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.7)' }}

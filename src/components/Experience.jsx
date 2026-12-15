@@ -241,21 +241,11 @@ const Experience = () => {
 
         {/* Title */}
         <div className="text-center mb-16 reveal">
-<h2 className="section-title">{t('Expérience professionnelle', 'Professional Experience')}</h2>
-          <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            {t('Mon parcours professionnel, au service de la clientèle et du travail en équipe.', 'My professional background in customer service and teamwork.')}
-          </p>
+          <h2 className="section-title">{t('Expériences professionnelles', 'Professionals Experiences')}</h2>
         </div>
 
         {/* ---- Professional experience ---- */}
         <div className="mb-16">
-          <div className="flex items-center gap-4 mb-10 reveal">
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
-            <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              {t('Expériences Professionnelles', 'Professional Experience')}
-            </h3>
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
-          </div>
 
           {/* Timeline */}
           <div className="relative">
@@ -339,9 +329,6 @@ const Experience = () => {
       <div className="section-container">
         <div className="text-center mb-16 reveal">
           <h2 className="section-title">{t('Certifications', 'Certifications')}</h2>
-          <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            {t('Certifications Coursera obtenues auprès de Meta, Google et IBM.', 'Coursera certifications from Meta, Google and IBM.')}
-          </p>
         </div>
 
         <div>

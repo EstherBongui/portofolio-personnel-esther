@@ -7,11 +7,11 @@ const SAGE = '#5F7F77';
 const GOLD = '#B8860B';
 
 const KEY_TECH = [
-  { color: BURG, fr: 'React & JavaScript', en: 'React & JavaScript', note: ['interfaces web modernes', 'modern web interfaces'] },
-  { color: BURG, fr: 'React Native',       en: 'React Native',       note: ['applications mobiles', 'mobile apps'] },
-  { color: BURG, fr: 'HTML / CSS',         en: 'HTML / CSS',         note: ['intégration soignée', 'polished integration'] },
-  { color: BURG, fr: 'C# & ASP.NET',       en: 'C# & ASP.NET',       note: ['logique métier et API', 'business logic and APIs'] },
-  { color: BURG, fr: 'MySQL & SQL Server', en: 'MySQL & SQL Server', note: ['données et analyse', 'data and analysis'] },
+  { color: BURG, fr: 'React & JavaScript', en: 'React & JavaScript' },
+  { color: BURG, fr: 'React Native',       en: 'React Native' },
+  { color: BURG, fr: 'HTML / CSS',         en: 'HTML / CSS' },
+  { color: BURG, fr: 'C# & ASP.NET',       en: 'C# & ASP.NET' },
+  { color: BURG, fr: 'MySQL & SQL Server', en: 'MySQL & SQL Server' },
 ];
 
 const About = () => {
@@ -65,7 +65,7 @@ const About = () => {
               {KEY_TECH.map((s) => (
                 <li key={s.fr} className="flex items-start gap-3 text-base">
                   <span aria-hidden="true" className="inline-block flex-shrink-0" style={{ width: 10, height: 10, marginTop: 8, background: FOREST }} />
-                  <span><strong style={{ color: BURG }}>{t(s.fr, s.en)}</strong> — {s.note[i]}</span>
+                  <span><strong style={{ color: BURG }}>{t(s.fr, s.en)}</strong></span>
                 </li>
               ))}
             </ul>

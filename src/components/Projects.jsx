@@ -472,9 +472,6 @@ const Projects = () => {
           <h2 className={`section-title section-title-tech ${titleVisible ? 'visible' : ''}`}>
             {t('Mes Projets', 'My Projects')}
           </h2>
-          <p className="mt-6 text-base max-w-2xl mx-auto reveal" style={{ color: '#6B7280' }}>
-            {t("Mes réalisations — du développement front end à l'analyse et conception logicielle.", 'My work — from front end development to software analysis and design.')}
-          </p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-3 mb-12 reveal">

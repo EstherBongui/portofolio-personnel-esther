@@ -1,55 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n/LanguageContext';
 
-const KEY_SKILLS = [
-  { name: 'C#',         category: ['Langage', 'Language'],            desc: ['Langage principal', 'Main language'] },
-  { name: 'React',      category: ['Framework', 'Framework'],         desc: ['Frontend moderne', 'Modern frontend'] },
-  { name: 'ASP.NET',    category: ['Framework', 'Framework'],         desc: ['Backend .NET', '.NET backend'] },
-  { name: 'JavaScript', category: ['Langage', 'Language'],            desc: ['Web fondamental', 'Web fundamentals'] },
-  { name: 'HTML / CSS', category: ['Langage', 'Language'],            desc: ['Intégration web', 'Web integration'] },
-  { name: 'MySQL',      category: ['Base de données', 'Database'],    desc: ['Base relationnelle', 'Relational database'] },
-];
-
-const OTHER = [
-  { name: 'Entity Framework', accent: true  },
-  { name: 'Bootstrap',        accent: false },
-  { name: 'React Native',     accent: true  },
-  { name: 'Django',           accent: false },
-  { name: 'Git & GitHub',     accent: true  },
-  { name: 'TypeScript',       accent: false },
-  { name: 'SQL Server',       accent: true  },
-  { name: 'PHP',              accent: false },
-  { name: 'Visual Studio',    accent: true  },
-  { name: 'VS Code',          accent: false },
-  { name: 'Postman',          accent: true  },
-  { name: 'Azure DevOps',     accent: false },
-  { name: 'MariaDB',          accent: true  },
-  { name: 'GitLab',           accent: false },
-  { name: 'Linux',            accent: true  },
-  { name: 'Windows',          accent: false },
-  { name: 'Draw.io',          accent: true  },
-  { name: 'Visual Paradigm',  accent: false },
-  { name: 'Azure',            accent: true  },
-  { name: 'Cisco',            accent: false },
-  { name: 'Wireshark',        accent: true  },
-  { name: 'Canva',            accent: false },
-  { name: 'Overleaf (LaTeX)', accent: true  },
-  { name: 'Microservices',    accent: false },
-  { name: 'JWT Authentication', accent: true },
-  { name: 'REST API',         accent: false },
-  { name: 'Swagger',          accent: true  },
-  { name: 'Ocelot Gateway',   accent: false },
-  { name: 'Stripe Payment',   accent: true  },
-  { name: 'Redux Toolkit',    accent: false },
-  { name: 'Axios',            accent: true  },
-  { name: 'CI/CD',            accent: false },
-  { name: 'Tests unitaires',  en: 'Unit testing', accent: true  },
-  { name: 'Agile (Scrum)',    accent: false },
-  { name: 'Clean Architecture', accent: true },
-  { name: 'MVVM',             accent: false },
-  { name: 'NoSQL',            accent: true  },
-  { name: 'XML',              accent: false },
-  { name: 'Assembleur MASM',  en: 'MASM Assembly', accent: true  },
+const CATEGORIES = [
+  {
+    fr: 'Langages', en: 'Languages',
+    items: ['C#', 'JavaScript', 'TypeScript', 'HTML / CSS', 'PHP', ['Assembleur MASM', 'MASM Assembly'], 'XML'],
+  },
+  {
+    fr: 'Frameworks & bibliothèques', en: 'Frameworks & libraries',
+    items: ['React', 'React Native', 'ASP.NET', 'Entity Framework', 'Django', 'Bootstrap', 'Redux Toolkit', 'Axios'],
+  },
+  {
+    fr: 'Bases de données', en: 'Databases',
+    items: ['MySQL', 'SQL Server', 'MariaDB', 'NoSQL'],
+  },
+  {
+    fr: 'Architecture & API', en: 'Architecture & APIs',
+    items: ['Microservices', 'REST API', 'JWT Authentication', 'Swagger', 'Ocelot Gateway', 'Stripe Payment', 'Clean Architecture', 'MVVM'],
+  },
+  {
+    fr: 'Outils & environnements', en: 'Tools & environments',
+    items: ['Git & GitHub', 'GitLab', 'Visual Studio', 'VS Code', 'Postman', 'Azure DevOps', 'Linux', 'Windows', 'Draw.io', 'Visual Paradigm', 'Canva', 'Overleaf (LaTeX)'],
+  },
+  {
+    fr: 'Cloud, réseaux & méthodes', en: 'Cloud, networks & methods',
+    items: ['Azure', 'CI/CD', 'Cisco', 'Wireshark', ['Tests unitaires', 'Unit testing'], 'Agile (Scrum)'],
+  },
 ];
 
 const Skills = () => {
@@ -57,6 +33,7 @@ const Skills = () => {
   const i = lang === 'en' ? 1 : 0;
   const titleRef = useRef(null);
   const [titleVisible, setTitleVisible] = useState(false);
+  const [open, setOpen] = useState(null);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -81,77 +58,51 @@ const Skills = () => {
     <section id="skills" style={{ background: '#FFF9EB' }}>
       <div className="section-container">
 
-        {/* Title */}
         <div className="text-center mb-16 reveal">
           <h2 ref={titleRef} className={`section-title section-title-tech ${titleVisible ? 'visible' : ''}`}>
             {t('Mes Compétences', 'My Skills')}
           </h2>
           <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            {t('Compétences acquises à travers mes projets académiques et mon apprentissage continu.', 'Skills gained through my academic projects and continuous learning.')}
+            {t('Clique sur une catégorie pour afficher les compétences associées.', 'Click a category to show its skills.')}
           </p>
         </div>
 
-        {/* Key skills */}
-        <div className="mb-6 reveal">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
-            <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              {t('Compétences Clés', 'Key Skills')}
-            </h3>
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {KEY_SKILLS.map((skill, idx) => (
-              <div
-                key={skill.name}
-                className="reveal-scale corner-bracket rounded-xl px-5 py-4 flex flex-col gap-1 transition-all duration-300"
+        <div className="grid md:grid-cols-2 gap-5 items-start max-w-4xl mx-auto">
+          {CATEGORIES.map((cat, idx) => {
+            const isOpen = open === idx;
+            return (
+              <div key={cat.fr} className="reveal-scale"
                 style={{
                   background: 'rgba(255,255,255,0.85)',
-                  border: '1px solid rgba(93,13,24,0.2)',
-                  backdropFilter: 'blur(8px)',
+                  border: `1px solid ${isOpen ? '#2D5A3D' : 'rgba(159,178,172,0.4)'}`,
+                  borderLeft: `4px solid ${isOpen ? '#2D5A3D' : '#5D0D18'}`,
                   transitionDelay: `${idx * 0.06}s`,
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = '0 10px 28px rgba(93,13,24,0.1)';
-                  e.currentTarget.style.borderColor = 'rgba(93,13,24,0.4)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'none';
-                  e.currentTarget.style.borderColor = 'rgba(93,13,24,0.2)';
-                }}
-              >
-                <span className="font-heading font-bold text-base" style={{ color: '#5D0D18' }}>{skill.name}</span>
-                <span className="font-mono text-xs" style={{ color: '#9FB2AC' }}>{skill.desc[i]}</span>
-                <span className="font-mono text-xs px-2 py-0.5 rounded self-start mt-1"
-                  style={{ background: 'rgba(93,13,24,0.06)', border: '1px solid rgba(93,13,24,0.12)', color: 'rgba(93,13,24,0.5)' }}>
-                  {skill.category[i]}
-                </span>
+                }}>
+                <button type="button" onClick={() => setOpen(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between px-5 py-4 text-left"
+                  style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}>
+                  <span>
+                    <span className="font-heading font-bold text-base block" style={{ color: '#5D0D18' }}>
+                      {t(cat.fr, cat.en)}
+                    </span>
+                    <span className="text-xs" style={{ color: '#6B7280' }}>
+                      {cat.items.length} {t('compétences', 'skills')}
+                    </span>
+                  </span>
+                  <span className="font-mono text-xl" style={{ color: '#2D5A3D' }}>{isOpen ? '−' : '+'}</span>
+                </button>
+                {isOpen && (
+                  <div className="px-5 pb-5 flex flex-wrap gap-2" style={{ borderTop: '1px solid rgba(45,90,61,0.25)', paddingTop: '14px' }}>
+                    {cat.items.map((item) => {
+                      const label = Array.isArray(item) ? item[i] : item;
+                      return <span key={label} className="tech-badge">{label}</span>;
+                    })}
+                  </div>
+                )}
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="section-divider mb-12 mt-14" />
-
-        {/* Combined section */}
-        <div className="reveal">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(93,13,24,0.2))' }} />
-            <h3 className="font-mono text-sm font-semibold tracking-widest uppercase" style={{ color: '#5D0D18' }}>
-              {t('Outils, Technologies & Concepts', 'Tools, Technologies & Concepts')}
-            </h3>
-            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(93,13,24,0.2))' }} />
-          </div>
-          <div className="flex flex-wrap gap-3 justify-center">
-            {OTHER.map((item) => (
-              <span key={item.name} className="tech-badge">
-                <span style={{ color: item.accent ? '#5D0D18' : '#2D5A3D' }}>&#9658;</span>
-                {lang === 'en' && item.en ? item.en : item.name}
-              </span>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
       </div>
