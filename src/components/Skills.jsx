@@ -4,15 +4,15 @@ import { useLang } from '../i18n/LanguageContext';
 const CATEGORIES = [
   {
     fr: 'Langages', en: 'Languages',
-    items: ['C#', 'JavaScript', 'TypeScript', 'HTML / CSS', 'PHP', ['Assembleur MASM', 'MASM Assembly'], 'XML'],
+    items: ['C#', 'JavaScript', 'TypeScript', 'Python', 'HTML / CSS', 'PHP', 'SQL', ['Assembleur MASM', 'MASM Assembly'], 'XML'],
   },
   {
     fr: 'Frameworks & bibliothèques', en: 'Frameworks & libraries',
-    items: ['React', 'React Native', 'ASP.NET', 'Entity Framework', 'Django', 'Bootstrap', 'Redux Toolkit', 'Axios'],
+    items: ['React', 'React Native', 'Expo', 'ASP.NET', 'Razor', 'WPF', 'Entity Framework', 'Django', 'Bootstrap', 'Tailwind CSS', 'Redux Toolkit', 'Axios', 'Vite'],
   },
   {
     fr: 'Bases de données', en: 'Databases',
-    items: ['MySQL', 'SQL Server', 'MariaDB', 'NoSQL'],
+    items: ['MySQL', 'SQL Server', 'MariaDB', 'SQLite', 'Firebase', 'NoSQL'],
   },
   {
     fr: 'Architecture & API', en: 'Architecture & APIs',
@@ -24,7 +24,7 @@ const CATEGORIES = [
   },
   {
     fr: 'Cloud, réseaux & méthodes', en: 'Cloud, networks & methods',
-    items: ['Azure', 'CI/CD', 'Cisco', 'Wireshark', ['Tests unitaires', 'Unit testing'], 'Agile (Scrum)'],
+    items: ['Azure', ['Infonuagique', 'Cloud Computing'], 'DevOps', 'CI/CD', 'Cisco', 'Wireshark', ['Soutien technique', 'Technical support'], ['Tests unitaires', 'Unit testing'], 'Agile (Scrum)'],
   },
 ];
 
@@ -33,7 +33,7 @@ const Skills = () => {
   const i = lang === 'en' ? 1 : 0;
   const titleRef = useRef(null);
   const [titleVisible, setTitleVisible] = useState(false);
-  const [open, setOpen] = useState(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -63,46 +63,50 @@ const Skills = () => {
             {t('Mes Compétences', 'My Skills')}
           </h2>
           <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            {t('Clique sur une catégorie pour afficher les compétences associées.', 'Click a category to show its skills.')}
+            {t('Choisis une catégorie dans le menu pour voir les compétences associées.', 'Pick a category in the menu to see its skills.')}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5 items-start max-w-4xl mx-auto">
-          {CATEGORIES.map((cat, idx) => {
-            const isOpen = open === idx;
-            return (
-              <div key={cat.fr} className="reveal-scale"
-                style={{
-                  background: 'rgba(255,255,255,0.85)',
-                  border: `1px solid ${isOpen ? '#2D5A3D' : 'rgba(159,178,172,0.4)'}`,
-                  borderLeft: `4px solid ${isOpen ? '#2D5A3D' : '#5D0D18'}`,
-                  transitionDelay: `${idx * 0.06}s`,
-                }}>
-                <button type="button" onClick={() => setOpen(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between px-5 py-4 text-left"
-                  style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}>
-                  <span>
-                    <span className="font-heading font-bold text-base block" style={{ color: '#5D0D18' }}>
-                      {t(cat.fr, cat.en)}
-                    </span>
-                    <span className="text-xs" style={{ color: '#6B7280' }}>
-                      {cat.items.length} {t('compétences', 'skills')}
-                    </span>
-                  </span>
-                  <span className="font-mono text-xl" style={{ color: '#2D5A3D' }}>{isOpen ? '−' : '+'}</span>
+        <div className="reveal-scale max-w-4xl mx-auto grid md:grid-cols-[17rem_1fr]"
+          style={{ gap: 0 }}>
+
+          {/* Navigation verticale */}
+          <nav aria-label={t('Catégories de compétences', 'Skill categories')}
+            className="flex md:flex-col overflow-x-auto md:overflow-visible md:border-r-2"
+            style={{ gap: '0.25rem', borderColor: '#2D5A3D' }}>
+            {CATEGORIES.map((cat, idx) => {
+              const isActive = active === idx;
+              return (
+                <button key={cat.fr} type="button" onClick={() => setActive(idx)}
+                  aria-current={isActive}
+                  className="text-left px-5 py-4 whitespace-nowrap md:whitespace-normal transition-colors duration-200"
+                  style={{
+                    cursor: 'pointer',
+                    border: 'none',
+                    borderRight: `4px solid ${isActive ? '#5D0D18' : 'transparent'}`,
+                    boxShadow: isActive ? '2px 0 0 #5D0D18' : 'none',
+                    background: 'transparent',
+                    color: '#4B5563',
+                    fontWeight: 500,
+                  }}>
+                  {t(cat.fr, cat.en)}
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 flex flex-wrap gap-2" style={{ borderTop: '1px solid rgba(45,90,61,0.25)', paddingTop: '14px' }}>
-                    {cat.items.map((item) => {
-                      const label = Array.isArray(item) ? item[i] : item;
-                      return <span key={label} className="tech-badge">{label}</span>;
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
+          </nav>
+
+          {/* Contenu */}
+          <div className="py-2 md:pl-8" style={{ minHeight: '16rem' }}>
+            <p className="text-sm font-semibold mb-4" style={{ color: '#2D5A3D' }}>
+              {CATEGORIES[active].items.length} {t('compétences', 'skills')}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES[active].items.map((item) => {
+                const label = Array.isArray(item) ? item[i] : item;
+                return <span key={label} className="tech-badge" style={{ fontSize: '0.85rem', padding: '6px 14px', border: 'none', background: 'rgba(45,90,61,0.09)' }}>{label}</span>;
+              })}
+            </div>
+          </div>
         </div>
 
       </div>
