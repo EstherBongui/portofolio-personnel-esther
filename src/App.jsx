@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import Certification from "./components/Certification";
 import Projects from "./components/Projects";
 import Awards from "./components/Awards";
 import Experience from "./components/Experience";
@@ -17,6 +18,7 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Certification />
         <Skills />
         <Projects />
         <Awards />

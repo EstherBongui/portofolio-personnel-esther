@@ -62,9 +62,6 @@ const Skills = () => {
           <h2 ref={titleRef} className={`section-title section-title-tech ${titleVisible ? 'visible' : ''}`}>
             {t('Mes Compétences', 'My Skills')}
           </h2>
-          <p className="mt-6 text-base max-w-2xl mx-auto" style={{ color: '#6B7280' }}>
-            {t('Choisis une catégorie dans le menu pour voir les compétences associées.', 'Pick a category in the menu to see its skills.')}
-          </p>
         </div>
 
         <div className="reveal-scale max-w-4xl mx-auto grid md:grid-cols-[17rem_1fr]"

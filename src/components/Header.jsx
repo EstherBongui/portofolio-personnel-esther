@@ -8,11 +8,11 @@ const Header = () => {
   const navLinks = [
     { name: t('Accueil','Home'),      href: '#home'       },
     { name: t('À propos','About'),    href: '#about'      },
+    { name: t('Certifications','Certifications'), href: '#certifications' },
     { name: t('Compétences','Skills'), href: '#skills'     },
     { name: t('Projets','Projects'),      href: '#projects'   },
     { name: t('Prix','Awards'),         href: '#awards'     },
     { name: t('Expérience','Experience'),  href: '#experience' },
-    { name: t('Certifications','Certifications'), href: '#certifications' },
   ];
 
   const LangSwitch = () => (
